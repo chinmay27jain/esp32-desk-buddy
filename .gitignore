@@ -1,0 +1,54 @@
+# Local environment and configuration
+.env
+.env.*
+!.env.example
+*.local
+config.local.*
+secrets.*
+arduino_secrets.h
+credentials.*
+client_secret*.json
+*.pem
+*.key
+
+# Spotify authorization caches and tokens
+.cache
+.cache-*
+.spotify_cache*
+.spotify-cache*
+spotify_cache*
+token.json
+tokens.json
+spotify_token*
+access_token*
+refresh_token*
+
+# Local recordings, transcripts and logs
+recordings/
+transcripts/
+*.wav
+*.aiff
+*.m4a
+*.pcm
+*.raw
+*.log
+*.mp3
+
+# Python environments and downloaded model weights
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.gguf
+*.bin
+*.safetensors
+*.pt
+
+# Arduino build output and macOS files
+build/
+.pio/
+*.elf
+*.hex
+.DS_Store
+._*
