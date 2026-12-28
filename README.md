@@ -2,6 +2,12 @@
 
 Tap once and the face looks startled. Tap twice and it smiles. Hold for two seconds and the OLED turns into a study stopwatch.
 
+<p align="center">
+  <img src="media/desk-buddy-front.png" width="620" alt="Desk Buddy on a wooden desk. A blue OLED face looks out from under an arch of jumper wires, with the slide switch and speaker to its right.">
+</p>
+
+<p align="center"><em>V8 breadboard prototype</em> · <a href="hardware/pins.md#prototype-layout">See the full build from above</a></p>
+
 I built Desk Buddy to track study sessions, control music and ask questions without switching windows on my Mac. The ESP32 handles timing, touch, animation and audio I/O. The Mac handles speech recognition, language processing and music controls.
 
 [Build and run](docs/setup.md) · [Pin assignments](hardware/pins.md) · [Demo checklist](docs/demo.md) · [Offline tests](tests/test_v8.py)
@@ -34,16 +40,16 @@ flowchart TD
     P -->|Music commands| A["Spotify on the Mac"]
     P <-->|Conversation| L["Ollama"]
     P <-->|Text and audio| S["macOS speech"]
-    E -->|I²S| B["Audio output stage and speaker"]
+    E -->|I²S| B["Mono amplifier and speaker"]
 ```
 
 - **Input timing.** The firmware debounces the sensor for 25 ms and groups taps within a 600 ms window. A continuous hold triggers once.
 - **Audio.** The microphone sends mono 16 kHz, 16-bit PCM to the Mac in blocks of up to 512 bytes. The ESP32 requests each reply block with `MORE`, so it can play a reply without buffering the entire recording.
-- **Responsiveness.** Whitelisted playback commands go directly to Spotify via AppleScript. A song title goes to Spotify search. Other questions go to the local model. The Mac retains the last six conversation turns in memory.
+- **Responsiveness.** Commands such as “pause” and “next track” go directly to Spotify via AppleScript. A song title goes to Spotify search. Other questions go to the local model. The Mac retains the last six conversation turns in memory.
 - **Privacy.** The slide switch gates recording in firmware. Audio files are temporary. The program prints transcripts in Terminal and reads the frontmost app name locally. Spotify searches and authorization use the network. Keep session files and terminal recordings private.
 
 ## Verification
 
 The V8 sketch compiled for the generic **ESP32 Dev Module** with Arduino-ESP32 3.3.13. The Mac host passed 16 offline tests using Python 3.13.5 in a Linux environment. Tests use simulated board input and mocked services. The [demo checklist](docs/demo.md) covers the remaining physical and macOS checks.
 
-The pin table comes from the sketch. Confirm the exact module and audio output board before using the pin assignments on another build.
+The [hardware notes](hardware/pins.md) show the ESP32 DevKit V1 prototype and list the GPIO assignments used by the sketch.
