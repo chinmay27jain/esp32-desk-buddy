@@ -1,0 +1,8 @@
+# Local KiCad session files and backups
+*.kicad_prl
+*.lck
+*-backups/
+*.kicad_sch-bak
+_autosave-*
+_auto_saved_files_*
+*.tmp

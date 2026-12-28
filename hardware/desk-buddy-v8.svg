@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 1360 1090" width="1360" height="1090">
+<title id="title">Desk Buddy V8 · ESP32 module connections</title>
+<desc id="desc">GPIO assignments from the V8 sketch. USB connects the Mac and ESP32. The ESP32 drives the OLED and amplifier, reads touch and switch inputs, and receives microphone audio. The amplifier uses 3V3. Check remaining supplies, grounds, switch contacts and microphone channel on the prototype.</desc>
+<rect x="0" y="0" width="1360" height="1090" rx="0" fill="#f6f9fb" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="1360" height="117" rx="0" fill="#ffffff" stroke="none" stroke-width="2"/>
+<path d="M0 116H1360" stroke="#c1d2db" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="42" y="30" width="88" height="57" rx="9" fill="#102b40" stroke="none" stroke-width="2"/>
+<rect x="64.088" y="42.825" width="12.144000000000002" height="21.375" rx="5.632" fill="#44edff" stroke="none" stroke-width="2"/>
+<rect x="95.768" y="42.825" width="12.144000000000002" height="21.375" rx="5.632" fill="#44edff" stroke="none" stroke-width="2"/>
+<rect x="80.368" y="71.32499999999999" width="11.352" height="3.7" rx="1.85" fill="#44edff" stroke="none" stroke-width="2"/>
+<text x="151" y="57" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="39" font-weight="750" fill="#102b40" letter-spacing="0">Desk Buddy V8</text>
+<text x="152" y="89" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="530" fill="#435c70" letter-spacing="0">Circuit diagram</text>
+<text x="1318" y="54" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="20" font-weight="700" fill="#102b40" letter-spacing="1">ESP32  /  MODULE CONNECTIONS</text>
+<text x="1318" y="88" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Arrows show signal direction. Pins are grouped by function.</text>
+<rect x="506" y="156" width="348" height="667" rx="20" fill="#102b40" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="176" r="7" fill="#678292" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="176" r="3" fill="#102b40" stroke="none" stroke-width="2"/>
+<circle cx="834" cy="176" r="7" fill="#678292" stroke="none" stroke-width="2"/>
+<circle cx="834" cy="176" r="3" fill="#102b40" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="803" r="7" fill="#678292" stroke="none" stroke-width="2"/>
+<circle cx="526" cy="803" r="3" fill="#102b40" stroke="none" stroke-width="2"/>
+<circle cx="834" cy="803" r="7" fill="#678292" stroke="none" stroke-width="2"/>
+<circle cx="834" cy="803" r="3" fill="#102b40" stroke="none" stroke-width="2"/>
+<text x="680" y="207" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700" fill="#ffffff" letter-spacing="0">ESP32 DevKit V1</text>
+<path d="M530 233H830M530 430H830M530 738H830" stroke="#3c596d" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680 253V402 M680 458V718" stroke="#365569" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="530" y="467" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#94c8d8" letter-spacing="1.4">INPUTS</text>
+<text x="711" y="467" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#94c8d8" letter-spacing="1.4">PLAYBACK</text>
+<text x="530" y="539" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#c0d3dc" letter-spacing="0">Pull-down</text>
+<text x="530" y="683" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#c0d3dc" letter-spacing="0">Pull-up</text>
+<text x="530" y="780" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="23" font-weight="700" fill="#ffffff" letter-spacing="0">USB</text>
+<rect x="647" y="804" width="66" height="26" rx="6" fill="#a6bfcb" stroke="#102b40" stroke-width="3"/>
+<rect x="655" y="811" width="50" height="11" rx="4" fill="#102b40" stroke="none" stroke-width="2"/>
+<rect x="42" y="156" width="326" height="226" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<text x="66" y="196" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102b40" letter-spacing="0">OLED display</text>
+<text x="66" y="227" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">SSD1306  ·  128 × 64</text>
+<rect x="66" y="253" width="143" height="102" rx="9" fill="#dce9f3" stroke="#10659c" stroke-width="2"/>
+<circle cx="76" cy="263" r="3" fill="#10659c" stroke="none" stroke-width="2"/>
+<circle cx="76" cy="345" r="3" fill="#10659c" stroke="none" stroke-width="2"/>
+<circle cx="199" cy="263" r="3" fill="#10659c" stroke="none" stroke-width="2"/>
+<circle cx="199" cy="345" r="3" fill="#10659c" stroke="none" stroke-width="2"/>
+<rect x="82" y="268" width="111" height="72" rx="9" fill="#102b40" stroke="none" stroke-width="2"/>
+<rect x="109.861" y="284.2" width="15.318000000000001" height="27.0" rx="7.104" fill="#44edff" stroke="none" stroke-width="2"/>
+<rect x="149.82100000000003" y="284.2" width="15.318000000000001" height="27.0" rx="7.104" fill="#44edff" stroke="none" stroke-width="2"/>
+<rect x="130.39600000000002" y="320.2" width="14.319" height="3.7" rx="1.85" fill="#44edff" stroke="none" stroke-width="2"/>
+<g id="OLED_SDA">
+<text x="344" y="279" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#10659c" letter-spacing="0">SDA</text>
+<text x="529" y="279" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 21</text>
+<path d="M368 271H506" stroke="#10659c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="271" r="6" fill="#ffffff" stroke="#10659c" stroke-width="3.5"/>
+<circle cx="506" cy="271" r="6" fill="#ffffff" stroke="#10659c" stroke-width="3.5"/>
+<path d="M415 271l16 -9v18Z" stroke="#10659c" stroke-width="1" fill="#10659c" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M459 271l-16 -9v18Z" stroke="#10659c" stroke-width="1" fill="#10659c" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="OLED_SCL">
+<text x="344" y="345" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#10659c" letter-spacing="0">SCL</text>
+<text x="529" y="345" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 22</text>
+<path d="M368 337H506" stroke="#10659c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="337" r="6" fill="#ffffff" stroke="#10659c" stroke-width="3.5"/>
+<circle cx="506" cy="337" r="6" fill="#ffffff" stroke="#10659c" stroke-width="3.5"/>
+<path d="M428 337l16 -9v18Z" stroke="#10659c" stroke-width="1" fill="#10659c" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="438" y="237" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#10659c" letter-spacing="0">I²C</text>
+<text x="438" y="374" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="18" font-weight="600" fill="#435c70" letter-spacing="0">0x3C</text>
+<rect x="42" y="407" width="326" height="169" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<text x="66" y="447" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102b40" letter-spacing="0">Touch sensor</text>
+<text x="66" y="478" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Tap or hold</text>
+<circle cx="92" cy="527" r="24" fill="none" stroke="#00786d" stroke-width="2.6"/>
+<circle cx="92" cy="527" r="16" fill="none" stroke="#00786d" stroke-width="2.6"/>
+<circle cx="92" cy="527" r="8" fill="#00786d" stroke="#00786d" stroke-width="2.6"/>
+<text x="133" y="535" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#00786d" letter-spacing="0">Active high</text>
+<g id="TOUCH">
+<text x="344" y="512" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#00786d" letter-spacing="0">OUT</text>
+<text x="529" y="512" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 27</text>
+<path d="M368 504H506" stroke="#00786d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="504" r="6" fill="#ffffff" stroke="#00786d" stroke-width="3.5"/>
+<circle cx="506" cy="504" r="6" fill="#ffffff" stroke="#00786d" stroke-width="3.5"/>
+<path d="M446 504l-16 -9v18Z" stroke="#00786d" stroke-width="1" fill="#00786d" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="42" y="601" width="326" height="222" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<text x="66" y="641" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102b40" letter-spacing="0">Slide switch</text>
+<g id="REC_N">
+<text x="344" y="656" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#00786d" letter-spacing="0">COM</text>
+<text x="529" y="656" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 32</text>
+<path d="M368 648H506" stroke="#00786d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="368" cy="648" r="6" fill="#ffffff" stroke="#00786d" stroke-width="3.5"/>
+<circle cx="506" cy="648" r="6" fill="#ffffff" stroke="#00786d" stroke-width="3.5"/>
+<path d="M446 648l-16 -9v18Z" stroke="#00786d" stroke-width="1" fill="#00786d" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="66" y="679" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#00786d" letter-spacing="0">Record when low</text>
+<path d="M317 667V720H245 M240 720L168 748 M159 710H95V725 M78 725H112 M84 733H106 M90 741H100" stroke="#a1460e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<circle cx="240" cy="720" r="5" fill="#ffffff" stroke="#a1460e" stroke-width="3"/>
+<circle cx="163" cy="710" r="5" fill="#ffffff" stroke="#a1460e" stroke-width="3"/>
+<circle cx="163" cy="750" r="5" fill="#ffffff" stroke="#a1460e" stroke-width="3"/>
+<text x="95" y="771" text-anchor="middle" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="17" font-weight="600" fill="#435c70" letter-spacing="0">GND</text>
+<text x="184" y="713" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#a1460e" letter-spacing="0">ON</text>
+<text x="193" y="765" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#a1460e" letter-spacing="0">OFF</text>
+<text x="66" y="801" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" fill="#a1460e" letter-spacing="0">Check contact positions</text>
+<rect x="992" y="156" width="326" height="294" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<text x="1016" y="196" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102b40" letter-spacing="0">Microphone</text>
+<text x="1016" y="227" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">INMP441  ·  16 kHz</text>
+<g id="MIC_BCLK">
+<text x="1016" y="279" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#6745aa" letter-spacing="0">SCK</text>
+<text x="830" y="279" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 18</text>
+<path d="M854 271H992" stroke="#6745aa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="271" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<circle cx="992" cy="271" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<path d="M932 271l-16 -9v18Z" stroke="#6745aa" stroke-width="1" fill="#6745aa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="MIC_WS">
+<text x="1016" y="345" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#6745aa" letter-spacing="0">WS</text>
+<text x="830" y="345" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 19</text>
+<path d="M854 337H992" stroke="#6745aa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="337" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<circle cx="992" cy="337" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<path d="M932 337l-16 -9v18Z" stroke="#6745aa" stroke-width="1" fill="#6745aa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="MIC_DATA">
+<text x="1016" y="411" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#6745aa" letter-spacing="0">SD</text>
+<text x="830" y="411" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 23</text>
+<path d="M854 403H992" stroke="#6745aa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="403" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<circle cx="992" cy="403" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<path d="M914 403l16 -9v18Z" stroke="#6745aa" stroke-width="1" fill="#6745aa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="923" y="237" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#6745aa" letter-spacing="0">I²S in</text>
+<text x="1294" y="278" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Bit clock</text>
+<text x="1294" y="344" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Word select</text>
+<text x="1294" y="410" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Audio data</text>
+<rect x="992" y="476" width="326" height="347" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<text x="1016" y="516" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#102b40" letter-spacing="0">Mono amplifier</text>
+<text x="1016" y="547" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">I²S  ·  16 kHz</text>
+<g id="AMP_BCLK">
+<text x="1016" y="590" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#6745aa" letter-spacing="0">BCLK</text>
+<text x="830" y="590" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 26</text>
+<path d="M854 582H992" stroke="#6745aa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="582" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<circle cx="992" cy="582" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<path d="M932 582l-16 -9v18Z" stroke="#6745aa" stroke-width="1" fill="#6745aa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="AMP_LRC">
+<text x="1016" y="656" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#6745aa" letter-spacing="0">LRC</text>
+<text x="830" y="656" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 33</text>
+<path d="M854 648H992" stroke="#6745aa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="648" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<circle cx="992" cy="648" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<path d="M932 648l-16 -9v18Z" stroke="#6745aa" stroke-width="1" fill="#6745aa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="AMP_DATA">
+<text x="1016" y="722" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#6745aa" letter-spacing="0">DIN</text>
+<text x="830" y="722" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff" letter-spacing="0">GPIO 25</text>
+<path d="M854 714H992" stroke="#6745aa" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="714" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<circle cx="992" cy="714" r="6" fill="#ffffff" stroke="#6745aa" stroke-width="3.5"/>
+<path d="M932 714l-16 -9v18Z" stroke="#6745aa" stroke-width="1" fill="#6745aa" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="923" y="548" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" fill="#6745aa" letter-spacing="0">I²S out</text>
+<text x="1294" y="589" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Bit clock</text>
+<text x="1294" y="655" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Word select</text>
+<text x="1294" y="721" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="500" fill="#435c70" letter-spacing="0">Audio data</text>
+<g id="VCC">
+<text x="1016" y="780" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#a1460e" letter-spacing="0">VIN</text>
+<text x="830" y="780" text-anchor="end" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="24" font-weight="700" fill="#ffd398" letter-spacing="0">3V3</text>
+<path d="M854 772H992" stroke="#a1460e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="854" cy="772" r="6" fill="#ffffff" stroke="#a1460e" stroke-width="3.5"/>
+<circle cx="992" cy="772" r="6" fill="#ffffff" stroke="#a1460e" stroke-width="3.5"/>
+<path d="M932 772l-16 -9v18Z" stroke="#a1460e" stroke-width="1" fill="#a1460e" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="1294" y="779" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#a1460e" letter-spacing="0">Supply</text>
+<path d="M1097 823V890" stroke="#102b40" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1097" cy="823" r="5.5" fill="#ffffff" stroke="#102b40" stroke-width="3"/>
+<text x="1109" y="861" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="18" font-weight="700" fill="#102b40" letter-spacing="0">OUT+</text>
+<path d="M1213 823V890" stroke="#102b40" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1213" cy="823" r="5.5" fill="#ffffff" stroke="#102b40" stroke-width="3"/>
+<text x="1225" y="861" text-anchor="start" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="18" font-weight="700" fill="#102b40" letter-spacing="0">OUT−</text>
+<rect x="992" y="890" width="326" height="93" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<circle cx="1097" cy="890" r="5.5" fill="#ffffff" stroke="#102b40" stroke-width="3"/>
+<circle cx="1213" cy="890" r="5.5" fill="#ffffff" stroke="#102b40" stroke-width="3"/>
+<path d="M1018 925H1035L1055 909V964L1035 948H1018Z M1035 925V948 M1064 924Q1077 936 1064 949 M1074 915Q1095 936 1074 958" stroke="#102b40" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1109" y="930" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b40" letter-spacing="0">Speaker</text>
+<text x="1109" y="961" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="550" fill="#435c70" letter-spacing="0">8 Ω  ·  0.5 W</text>
+<path d="M680 830V890" stroke="#10659c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680 834L671 847H689Z M680 886L671 873H689Z" stroke="#10659c" stroke-width="1" fill="#10659c" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="706" y="867" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="650" fill="#10659c" letter-spacing="0">USB serial</text>
+<rect x="506" y="890" width="348" height="93" rx="15" fill="#ffffff" stroke="#c1d2db" stroke-width="2"/>
+<rect x="536" y="912" width="70" height="43" rx="3" fill="none" stroke="#102b40" stroke-width="3"/>
+<path d="M528 962H614L609 966H533Z" stroke="#102b40" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="632" y="930" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" fill="#102b40" letter-spacing="0">Mac host</text>
+<text x="632" y="961" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="550" fill="#435c70" letter-spacing="0">460800 baud</text>
+<text x="42" y="887" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#435c70" letter-spacing="1.4">READING THE DIAGRAM</text>
+<path d="M42 917H92" stroke="#a1460e" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="924" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="550" fill="#102b40" letter-spacing="0">3V3 supply confirmed</text>
+<path d="M42 957H92" stroke="#a1460e" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6"/>
+<text x="110" y="964" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="550" fill="#102b40" letter-spacing="0">Expected switch wiring</text>
+<rect x="0" y="1014" width="1360" height="76" rx="0" fill="#e7eff3" stroke="none" stroke-width="2"/>
+<text x="42" y="1060" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#102b40" letter-spacing="0">Check on the board</text>
+<text x="302" y="1060" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#102b40" letter-spacing="0">OLED, touch and mic supplies  ·  Mic L/R  ·  Switch contacts  ·  Ground returns</text>
+</svg>

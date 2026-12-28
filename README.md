@@ -10,7 +10,7 @@ Tap once and the face looks startled. Tap twice and it smiles. Hold for two seco
 
 I built Desk Buddy to track study sessions, control music and ask questions without switching windows on my Mac. The ESP32 handles timing, touch, animation and audio I/O. The Mac handles speech recognition, language processing and music controls.
 
-[Build and run](docs/setup.md) · [Pin assignments](hardware/pins.md) · [Demo checklist](docs/demo.md) · [Offline tests](tests/test_v8.py)
+[Build and run](docs/setup.md) · [Circuit diagram](#circuit-diagram) · [Pin assignments](hardware/pins.md) · [Demo checklist](docs/demo.md) · [Offline tests](tests/test_v8.py)
 
 ## Try it
 
@@ -48,8 +48,14 @@ flowchart TD
 - **Responsiveness.** Commands such as “pause” and “next track” go directly to Spotify via AppleScript. A song title goes to Spotify search. Other questions go to the local model. The Mac retains the last six conversation turns in memory.
 - **Privacy.** The slide switch gates recording in firmware. Audio files are temporary. The program prints transcripts in Terminal and reads the frontmost app name locally. Spotify searches and authorization use the network. Keep session files and terminal recordings private.
 
+## Circuit diagram
+
+The ESP32 uses separate I²S connections for recording and playback. Follow **GPIO 23** to see how microphone audio reaches the ESP32, then **GPIO 25** to see how a reply reaches the amplifier.
+
+[![Desk Buddy V8 signal map with GPIO assignments, audio direction, amplifier supply and leads to check](hardware/desk-buddy-v8.svg)](hardware/desk-buddy-v8.svg)
+
+[Full schematic](hardware/schematic.svg) · [Pin table and wiring checks](hardware/pins.md) · [Editable KiCad project](hardware/kicad/desk-buddy-v8.kicad_pro)
+
 ## Verification
 
 The V8 sketch compiled for the generic **ESP32 Dev Module** with Arduino-ESP32 3.3.13. The Mac host passed 16 offline tests using Python 3.13.5 in a Linux environment. Tests use simulated board input and mocked services. The [demo checklist](docs/demo.md) covers the remaining physical and macOS checks.
-
-The [hardware notes](hardware/pins.md) show the ESP32 DevKit V1 prototype and list the GPIO assignments used by the sketch.
