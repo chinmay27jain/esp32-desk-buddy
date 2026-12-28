@@ -1,58 +1,49 @@
-# ESP32 Desk Buddy
+# ESP32 Desk Buddy · V8
 
-Tap once and the face looks startled. Tap twice and it smiles. Hold your finger down and the same little OLED becomes a study stopwatch.
+Tap once and the face looks startled. Tap twice and it smiles. Hold for two seconds and the OLED turns into a study stopwatch.
 
-I built Desk Buddy to let me start a study session, control music and ask a question without switching windows on my Mac. The ESP32 handles the physical interface. A Python program on the Mac handles speech recognition, local AI responses and Spotify controls.
+I built Desk Buddy to track study sessions, control music and ask questions without switching windows on my Mac. The ESP32 handles timing, touch, animation and audio I/O. The Mac handles speech recognition, language processing and music controls.
 
-**Project status** — Working hardware prototype. This first snapshot documents the design and [demo checks](docs/demo.md). The Arduino sketch and Python application are pending review, so this snapshot cannot run on its own.
+[Build and run](docs/setup.md) · [Pin assignments](hardware/pins.md) · [Demo checklist](docs/demo.md) · [Offline tests](tests/test_v8.py)
 
-## Controls
+## Try it
 
 | Input | Response |
 | --- | --- |
-| One tap | Scared expression |
-| Two taps | Happy expression |
-| Three taps | Angry expression |
-| Long press | Study mode with an elapsed-time stopwatch |
-| Slide switch | Enable or disable microphone input |
-| Voice command | Control Spotify playback on the Mac or ask a question and hear a spoken reply |
+| One, two or three quick taps | Scared, happy or angry for a few seconds |
+| Hold for two seconds | Start or stop the stopwatch. A completed session stays on screen for five seconds. |
+| Switch ON, speak, switch OFF | Record up to five seconds. Wait for “Ready” before asking again. |
+| “Pause Spotify” or “Play Next To Me” | Control the Mac player or search for a track by title |
+| “Set your volume to 40 percent” | Adjust the speaker volume independently of Spotify |
+| “What does I²S do?” | Hear a short answer from the local model |
+| “Forget our conversation” | Clear the in-memory conversation history |
+| Leave Buddy idle | Eyes glance, wink, yawn and eventually close. The display dims. |
+
+The OLED supports eight expressions. Opening a coding app or switching to a reading app changes the default expression. A tap can temporarily take over the screen while the stopwatch keeps running.
 
 ## How it works
 
 ```mermaid
 flowchart TD
-    T["Touch sensor"] --> E["ESP32 · Arduino C++"]
-    S["Mic switch"] --> E
+    T["Touch and slide switch"] --> E["ESP32 · Arduino C++"]
     M["INMP441 microphone"] -->|I²S| E
-    E -->|I²C| D["OLED face and stopwatch"]
+    E -->|I²C| D["OLED face and timer"]
     E <-->|USB serial| P["Python on macOS"]
-    P -->|Playback commands| A["Spotify on the Mac"]
-    P <-->|Questions and replies| L["Local AI model"]
-    E --> B["Amplifier and speaker"]
+    P -->|PCM audio| W["whisper.cpp"]
+    W -->|Transcript| P
+    P -->|Music commands| A["Spotify on the Mac"]
+    P <-->|Conversation| L["Ollama"]
+    P <-->|Text and audio| S["macOS speech"]
+    E -->|I²S| B["Audio output stage and speaker"]
 ```
 
-### Why split the work?
+- **Input timing.** The firmware debounces the sensor for 25 ms and groups taps within a 600 ms window. A continuous hold triggers once.
+- **Audio.** The microphone sends mono 16 kHz, 16-bit PCM to the Mac in blocks of up to 512 bytes. The ESP32 requests each reply block with `MORE`, so it can play a reply without buffering the entire recording.
+- **Responsiveness.** Whitelisted playback commands go directly to Spotify via AppleScript. A song title goes to Spotify search. Other questions go to the local model. The Mac retains the last six conversation turns in memory.
+- **Privacy.** The slide switch gates recording in firmware. Audio files are temporary. The program prints transcripts in Terminal and reads the frontmost app name locally. Spotify searches and authorization use the network. Keep session files and terminal recordings private.
 
-- **Timing.** A single tap could be the beginning of a double or triple tap. The firmware groups taps before choosing an expression and treats a sustained press as a separate action.
-- **Memory.** The ESP32 handles audio in small buffers. The Mac has the memory and processing capacity for speech recognition and the language model.
-- **Audio routing.** Music plays on the Mac. The small speaker on Desk Buddy plays spoken replies, so giving a command does not require moving music playback to the device.
+## Verification
 
-## Hardware
+The V8 sketch compiled for the generic **ESP32 Dev Module** with Arduino-ESP32 3.3.13. The Mac host passed 16 offline tests using Python 3.13.5 in a Linux environment. Tests use simulated board input and mocked services. The [demo checklist](docs/demo.md) covers the remaining physical and macOS checks.
 
-| Part | Role |
-| --- | --- |
-| ESP32 development board | Reads inputs, drives the display and exchanges data with the Mac |
-| 0.96-inch I²C OLED | Displays facial expressions and elapsed time |
-| Capacitive touch module | Detects taps and holds |
-| Slide switch | Controls microphone availability |
-| INMP441 I²S microphone | Captures speech |
-| PAM8403 amplifier and 8 Ω, 0.5 W speaker | Play spoken feedback |
-| USB data cable | Connects the board to the Mac |
-
-The exact board variant and GPIO assignments still need to be checked against the assembled prototype and the final sketch before a wiring guide can be published.
-
-## Next checks
-
-- Repeat several voice commands in one session and check whether the device stays responsive.
-- Restart the Python app and check whether Spotify authorization persists.
-- Add a visible microphone state indicator and timed Pomodoro intervals alongside the stopwatch.
+The pin table comes from the sketch. Confirm the exact module and audio output board before using the pin assignments on another build.

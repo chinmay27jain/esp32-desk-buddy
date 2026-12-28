@@ -52,3 +52,8 @@ build/
 *.hex
 .DS_Store
 ._*
+
+# Desk Buddy V8 authorization data and old local helper
+spotify-session.json
+client-id.txt
+spotify_search.py
